@@ -29,7 +29,7 @@ de pagu, con dominiu propiu o autoalloxáu.
 
 ## 1. Qué necesites
 
-- Un ordenador con **Python 3.9 o superior**.
+- Un ordenador con **Python 3.10 o superior**.
 - Conexón a Internet.
 - La **URL del blog**. Exemplos:
   - WordPress.com gratuitu: `https://miblog.wordpress.com`

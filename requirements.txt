@@ -1,3 +1,4 @@
+# Requiere Python >= 3.10 (ReportLab 5 y python-docx modernos)
 requests>=2.28
 beautifulsoup4>=4.11
 lxml>=4.9

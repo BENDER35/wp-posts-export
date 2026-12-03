@@ -29,7 +29,7 @@ self-hosted.
 
 ## 1. What you need
 
-- A computer with **Python 3.9 or newer**.
+- A computer with **Python 3.10 or newer**.
 - An Internet connection.
 - The **blog URL**. Examples:
   - Free WordPress.com: `https://myblog.wordpress.com`

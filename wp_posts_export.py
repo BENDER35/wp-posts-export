@@ -12,7 +12,7 @@ El script detecta automáticamente si el sitio es WordPress.com (usa
 public-api.wordpress.com/wp/v2/sites/<dominio>/posts) o autoalojado
 (usa <sitio>/wp-json/wp/v2/posts). Respeta paginación, filtros y imágenes.
 
-Requiere Python >= 3.9. Dependencias: requests, beautifulsoup4, reportlab,
+Requiere Python >= 3.10. Dependencias: requests, beautifulsoup4, reportlab,
 python-docx (ver requirements.txt).
 """
 

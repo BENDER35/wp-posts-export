@@ -29,7 +29,7 @@ gratuito, de pago, tiene dominio propio o está autoalojado.
 
 ## 1. Qué necesitas
 
-- Un ordenador con **Python 3.9 o superior**.
+- Un ordenador con **Python 3.10 o superior**.
 - Conexión a Internet.
 - La **URL del blog**. Ejemplos:
   - WordPress.com gratuito: `https://miblog.wordpress.com`
