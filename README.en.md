@@ -32,6 +32,8 @@ access required: it uses the blog's public REST API.
 
 ## Quick start
 
+Requirements: Python 3.10 or newer and Git.
+
 ```bash
 git clone https://github.com/BENDER35/wp-posts-export.git
 cd wp-posts-export
@@ -131,6 +133,10 @@ Real exports were also validated against `en.blog.wordpress.com` and
 Synchronization is **automatic and bidirectional** through GitHub Actions and
 GitLab CI (`.github/workflows/mirror.yml` and `.gitlab-ci.yml`), plus a manual
 `scripts/mirror_sync.sh` helper. See the guide for setup details.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## License
 

@@ -33,6 +33,8 @@ del blog.
 
 ## Entamu rápidu
 
+Requisitos: Python 3.10 o superior y Git.
+
 ```bash
 git clone https://github.com/BENDER35/wp-posts-export.git
 cd wp-posts-export
@@ -132,6 +134,10 @@ PDF/DOCX. Tamién se validaron esportaciones reales contra
 La sincronización ye **automática y bidireccional** mediante GitHub Actions y
 GitLab CI (`.github/workflows/mirror.yml` y `.gitlab-ci.yml`), amás d'un
 script manual `scripts/mirror_sync.sh`. Consulta la guía pa configuralo.
+
+## Rexistru de cambios
+
+Consulta [CHANGELOG.md](CHANGELOG.md) pa ver les novedaes de cada versión.
 
 ## Llicencia
 

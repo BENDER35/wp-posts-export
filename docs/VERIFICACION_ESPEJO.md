@@ -5,10 +5,20 @@ repositorio se mantiene sincronizado en ambas direcciones.
 
 ## Comprobaciones
 
-| Fecha (UTC) | Dirección | Resultado |
+| Fecha (UTC) | Dirección | Commit | Resultado |
+|---|---|---|---|
+| 2026-12-03 10:00 | GitHub → GitLab | `d76c4dd` | ✅ Mismo SHA en ambos remotos |
+| 2026-12-03 10:02 | GitLab → GitHub | `f4c2333` | ✅ Mismo SHA en ambos remotos |
+
+## Historial de ejecuciones
+
+| Plataforma | Ejecución | Resultado |
 |---|---|---|
-| 2026-12-03 | GitHub → GitLab | Pendiente de registrar |
-| 2026-12-03 | GitLab → GitHub | Pendiente de registrar |
+| GitHub Actions (Tests) | run `47081605000` | ✅ |
+| GitHub Actions (Mirror) | run `47081605105` | ✅ |
+| GitLab CI (test) | pipeline `3147688939` | ✅ |
+| GitLab CI (mirror) | pipeline `3147688939` | ✅ |
+
 
 ## Cómo comprobar manualmente
 

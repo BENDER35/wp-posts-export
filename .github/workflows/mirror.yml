@@ -3,6 +3,7 @@ name: Mirror to GitLab
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   schedule:
     # Cada 6 horas: recoge cambios hechos directamente en GitLab.
     - cron: "17 */6 * * *"
