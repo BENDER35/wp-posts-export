@@ -38,7 +38,7 @@ mirror:
       git config user.email "gitlab-ci@gitlab.com"
       git checkout -B main
       git remote add github "https://x-access-token:${GITHUB_TOKEN}@github.com/BENDER35/wp-posts-export.git"
-      git fetch github main --tags
+      git fetch github main --tags --force
       if git rev-parse --verify -q github/main >/dev/null; then
         if ! git merge-base --is-ancestor github/main HEAD; then
           echo "GitHub va por delante; fusionando…"

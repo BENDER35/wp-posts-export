@@ -36,8 +36,8 @@ git config user.email >/dev/null 2>&1 || git config user.email "mirror-sync@loca
 echo "Rama: $BRANCH"
 echo "Remotos: $GITHUB_REMOTE (GitHub) ↔ $GITLAB_REMOTE (GitLab)"
 
-git fetch "$GITHUB_REMOTE" "$BRANCH" --tags
-git fetch "$GITLAB_REMOTE" "$BRANCH" --tags
+git fetch "$GITHUB_REMOTE" "$BRANCH" --tags --force
+git fetch "$GITLAB_REMOTE" "$BRANCH" --tags --force
 
 for remote in "$GITHUB_REMOTE" "$GITLAB_REMOTE"; do
   ref="$remote/$BRANCH"

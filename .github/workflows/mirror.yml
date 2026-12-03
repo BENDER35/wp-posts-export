@@ -39,8 +39,8 @@ jobs:
             exit 1
           fi
           git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/BENDER_5000/wp-posts-export.git"
-          git fetch origin --tags
-          git fetch gitlab main --tags
+          git fetch origin --tags --force
+          git fetch gitlab main --tags --force
 
           if git rev-parse --verify -q gitlab/main >/dev/null; then
             if ! git merge-base --is-ancestor gitlab/main HEAD; then
