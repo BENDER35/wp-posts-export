@@ -37,6 +37,10 @@ self-hosted.
   - Self-hosted: `https://myblog.com` or `https://myblog.com/blog`
 - Optional: an OAuth token or application password for private blogs or drafts.
 
+> **Do not want to install Python?** Use the self-contained Windows build.
+> Download the `win-x64` ZIP from the releases page and follow the
+> [Windows guide](WINDOWS.en.md). Both versions accept the same options.
+
 Check Python:
 
 ```bash
@@ -94,6 +98,20 @@ python -m unittest discover -s tests -v
 
 You should see `OK`. These tests do not need Internet access.
 
+### 2.5. Alternative: Windows build without installing anything
+
+If you are on Windows and prefer not to install Python, download
+`wp-posts-export-v1.1.0-win-x64.zip` from the
+[releases page](https://github.com/BENDER35/wp-posts-export/releases), extract
+it, and run `WpPostsExport.exe` from PowerShell:
+
+```powershell
+.\WpPostsExport.exe --site https://en.blog.wordpress.com --output export
+```
+
+The ZIP is self-contained: it bundles the .NET runtime and needs no
+installation. See [WINDOWS.en.md](WINDOWS.en.md) for details.
+
 ---
 
 ## 3. First export
@@ -106,6 +124,9 @@ python wp_posts_export.py --site https://en.blog.wordpress.com --output export
 
 The script detects WordPress.com, queries the public API, walks every page and
 creates one PDF and one DOCX per post.
+
+> In the Windows build, replace `python wp_posts_export.py` with
+> `.\WpPostsExport.exe`. Every other option is identical.
 
 ### 3.2. Self-hosted blog
 
@@ -265,6 +286,13 @@ python wp_posts_export.py -s https://my-blog.com \
 
 If a font is missing, the script warns and falls back to the default font.
 
+On Windows, system fonts live in `C:\Windows\Fonts`. For example:
+
+```powershell
+.\WpPostsExport.exe -s https://my-blog.com `
+    --font-cyrillic "C:\Windows\Fonts\segoeui.ttf"
+```
+
 ---
 
 ## 8. Scheduled exports
@@ -279,8 +307,16 @@ Example: every Monday at 03:00, save to `~/backups/blog`.
 
 ### Windows Task Scheduler
 
+With the Python version:
+
 - Program: `C:\path\wp-posts-export\.venv\Scripts\python.exe`
 - Arguments: `wp_posts_export.py -s https://my-blog.com -o C:\backups\blog`
+- Start in: `C:\path\wp-posts-export`
+
+With the self-contained Windows build:
+
+- Program: `C:\path\wp-posts-export\WpPostsExport.exe`
+- Arguments: `--site https://my-blog.com --output C:\backups\blog`
 - Start in: `C:\path\wp-posts-export`
 
 ### With Docker (optional)
@@ -333,6 +369,9 @@ Key points:
   names with cached extra requests.
 - **Images**: downloaded once and reused across the PDF and DOCX of the same
   post.
+- **Engines**: the Python version renders PDF with ReportLab and DOCX with
+  python-docx. The Windows/.NET version uses QuestPDF and the Open XML SDK, but
+  follows the same pipeline and produces equivalent documents.
 
 ---
 
@@ -349,6 +388,9 @@ Key points:
 | DOCX will not open | Interrupted generation | Delete the file and rerun |
 | Missing posts | Active filters or limit | Check `--after`, `--before`, `--limit`, `--status` |
 | `Missing dependencies` | Virtualenv not active | Activate `.venv` and run `pip install -r requirements.txt` |
+| Windows: `WpPostsExport.exe is not recognized` | Wrong folder or missing `.\` | Run `.\WpPostsExport.exe` or use the full path |
+| Windows: SmartScreen blocks the `.exe` | New unsigned executable | Verify the source and choose "Run anyway" |
+| Windows: the `.exe` will not start | Only the executable was moved | Keep it next to the DLLs and the `LatoFont` folder |
 
 Tip: always run a small `--limit 2 -v` test before a large export.
 
@@ -371,7 +413,11 @@ Tip: always run a small `--limit 2 -v` test before a large export.
 ### Automated tests
 
 ```bash
+# Python version
 python -m unittest discover -s tests -v
+
+# .NET version
+dotnet test dotnet/WpPostsExport.Tests/WpPostsExport.Tests.csproj -c Release
 ```
 
 They cover:
@@ -443,6 +489,10 @@ is bidirectional and automatic:
 **Does it work with free WordPress.com?**
 Yes. The public API exposes published posts on both free and paid plans.
 
+**Do I need Python?**
+Not if you use the Windows build: the `win-x64` ZIP is self-contained. Python is
+only required for the cross-platform version or to run its tests.
+
 **What about a custom domain on WordPress.com?**
 Yes. The script recognizes the domain and uses the WordPress.com API.
 
@@ -463,5 +513,5 @@ Iframes are removed for security. Images are included.
 Yes, the MIT license allows it. Respect the rights of the blog content.
 
 **Where are the releases?**
-At <https://github.com/BENDER35/wp-posts-export/releases>, with the source ZIP
-and documentation.
+At <https://github.com/BENDER35/wp-posts-export/releases>, including the source
+ZIP, the documentation and the self-contained `win-x64` Windows ZIP.

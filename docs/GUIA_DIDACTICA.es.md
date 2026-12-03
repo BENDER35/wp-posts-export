@@ -38,6 +38,11 @@ gratuito, de pago, tiene dominio propio o está autoalojado.
 - Opcional: token o contraseña de aplicación si el blog es privado o quieres
   incluir borradores.
 
+> **¿No quieres instalar Python?** Usa la versión Windows autocontenida.
+> Descarga el ZIP `win-x64` desde la página de releases y sigue la
+> [guía de Windows](WINDOWS.es.md). Las dos versiones aceptan las mismas
+> opciones.
+
 Comprueba tu versión de Python:
 
 ```bash
@@ -97,6 +102,20 @@ python -m unittest discover -s tests -v
 
 Debes ver `OK` al final. Estas pruebas no necesitan Internet.
 
+### 2.5. Alternativa: versión Windows sin instalar nada
+
+Si estás en Windows y prefieres no instalar Python, descarga
+`wp-posts-export-v1.1.0-win-x64.zip` desde las
+[releases](https://github.com/BENDER35/wp-posts-export/releases),
+descomprímelo y ejecuta `WpPostsExport.exe` desde PowerShell:
+
+```powershell
+.\WpPostsExport.exe --site https://en.blog.wordpress.com --output export
+```
+
+El ZIP es autocontenido: incluye el runtime de .NET y no necesita instalación.
+La guía detallada está en [WINDOWS.es.md](WINDOWS.es.md).
+
 ---
 
 ## 3. Primera exportación
@@ -109,6 +128,9 @@ python wp_posts_export.py --site https://en.blog.wordpress.com --output export
 
 El script detecta que es WordPress.com, consulta la API pública, recorre todas
 las páginas y genera un PDF y un DOCX por entrada.
+
+> En la versión Windows, sustituye `python wp_posts_export.py` por
+> `.\WpPostsExport.exe`. El resto de opciones es idéntico.
 
 ### 3.2. Blog autoalojado
 
@@ -273,6 +295,13 @@ python wp_posts_export.py -s https://mi-blog.com \
 
 Si una fuente no existe, el script avisa y continúa con la fuente por defecto.
 
+En Windows, las fuentes del sistema están en `C:\Windows\Fonts`. Por ejemplo:
+
+```powershell
+.\WpPostsExport.exe -s https://mi-blog.com `
+    --font-cyrillic "C:\Windows\Fonts\segoeui.ttf"
+```
+
 ---
 
 ## 8. Automatizar exportaciones
@@ -287,8 +316,16 @@ Ejemplo: cada lunes a las 03:00, guardar en `~/backups/blog`.
 
 ### Windows con Programador de tareas
 
+Con la versión Python:
+
 - Programa: `C:\ruta\wp-posts-export\.venv\Scripts\python.exe`
 - Argumentos: `wp_posts_export.py -s https://mi-blog.com -o C:\backups\blog`
+- Iniciar en: `C:\ruta\wp-posts-export`
+
+Con la versión Windows autocontenida:
+
+- Programa: `C:\ruta\wp-posts-export\WpPostsExport.exe`
+- Argumentos: `--site https://mi-blog.com --output C:\backups\blog`
 - Iniciar en: `C:\ruta\wp-posts-export`
 
 ### Con Docker (opcional)
@@ -343,6 +380,9 @@ Puntos clave:
   resuelve a nombres con peticiones adicionales y caché.
 - **Imágenes**: se descargan una vez y se reutilizan entre PDF y DOCX de la
   misma entrada.
+- **Motores**: la versión Python genera PDF con ReportLab y DOCX con
+  python-docx. La versión Windows/.NET usa QuestPDF y Open XML SDK, pero sigue
+  el mismo flujo y produce documentos equivalentes.
 
 ---
 
@@ -359,6 +399,9 @@ Puntos clave:
 | DOCX no abre | Generación interrumpida | Borra el archivo y vuelve a ejecutar |
 | Faltan entradas | Filtros activos o límite | Revisa `--after`, `--before`, `--limit` y `--status` |
 | `Faltan dependencias` | Entorno virtual no activado | Activa `.venv` y ejecuta `pip install -r requirements.txt` |
+| Windows: «no se reconoce WpPostsExport.exe» | No estás en la carpeta o falta `.\` | Usa `.\WpPostsExport.exe` o la ruta completa |
+| Windows: SmartScreen bloquea el `.exe` | Ejecutable nuevo sin firma | Verifica el origen y elige «Ejecutar de todas formas» |
+| Windows: el `.exe` no arranca | Se movió solo el ejecutable | Mantenlo junto a las DLL y la carpeta `LatoFont` |
 
 Consejo: ejecuta siempre una prueba pequeña con `--limit 2 -v` antes de una
 exportación grande.
@@ -384,7 +427,11 @@ exportación grande.
 ### Pruebas automáticas
 
 ```bash
+# Versión Python
 python -m unittest discover -s tests -v
+
+# Versión .NET
+dotnet test dotnet/WpPostsExport.Tests/WpPostsExport.Tests.csproj -c Release
 ```
 
 Cubren:
@@ -458,6 +505,10 @@ es bidireccional y automática:
 Sí. La API pública permite leer las entradas publicadas de blogs gratuitos y de
 pago.
 
+**¿Necesito Python?**
+No si usas la versión Windows: el ZIP `win-x64` es autocontenido. Python solo es
+necesario para la versión multiplataforma o para ejecutar sus pruebas.
+
 **¿Y con un dominio propio en WordPress.com?**
 Sí. El script detecta el dominio y usa la API de WordPress.com.
 
@@ -479,4 +530,4 @@ Sí, la licencia MIT lo permite. Respeta los derechos del contenido del blog.
 
 **¿Dónde están las releases?**
 En <https://github.com/BENDER35/wp-posts-export/releases>, con el ZIP del
-código y la documentación.
+código, la documentación y el ZIP autocontenido `win-x64` para Windows.

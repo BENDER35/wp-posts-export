@@ -16,7 +16,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Build ZIP
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build source ZIP
         run: |
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME:-dev}"
@@ -24,6 +29,13 @@ jobs:
           git archive --format=zip \
             --prefix="wp-posts-export-${VERSION}/" \
             -o "dist/wp-posts-export-${VERSION}.zip" HEAD
+
+      - name: Test and build Windows ZIP
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME:-dev}"
+          dotnet test dotnet/WpPostsExport.Tests/WpPostsExport.Tests.csproj -c Release
+          scripts/build_windows.sh "$VERSION"
           ls -lh dist
 
       - name: Publish GitHub release

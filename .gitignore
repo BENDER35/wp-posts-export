@@ -21,3 +21,12 @@ manifest.tsv
 # Sistema
 .DS_Store
 Thumbs.db
+
+# .NET
+dotnet/**/bin/
+dotnet/**/obj/
+dotnet/publish/
+dotnet/TestResults/
+*.user
+*.suo
+.vs/

@@ -38,6 +38,11 @@ de pagu, con dominiu propiu o autoalloxáu.
 - Opcional: token o contraseña d'aplicación si'l blog ye priváu o quies
   incluyir borradores.
 
+> **¿Nun quies instalar Python?** Usa la versión Windows autocontenida.
+> Descarga'l ZIP `win-x64` dende la páxina de releases y sigue la
+> [guía de Windows](WINDOWS.ast.md). Les dos versiones acepten les mesmes
+> opciones.
+
 Comprueba la versión de Python:
 
 ```bash
@@ -95,6 +100,20 @@ python -m unittest discover -s tests -v
 
 Tienes de ver `OK` al final. Estes pruebes nun necesiten Internet.
 
+### 2.5. Alternativa: versión Windows ensin instalar nada
+
+Si tas en Windows y prefieres nun instalar Python, descarga
+`wp-posts-export-v1.1.0-win-x64.zip` dende les
+[releases](https://github.com/BENDER35/wp-posts-export/releases),
+descomprímilu y executa `WpPostsExport.exe` dende PowerShell:
+
+```powershell
+.\WpPostsExport.exe --site https://en.blog.wordpress.com --output export
+```
+
+El ZIP ye autoconteníu: inclúi'l runtime de .NET y nun necesita instalación.
+La guía detallada ta en [WINDOWS.ast.md](WINDOWS.ast.md).
+
 ---
 
 ## 3. Primer esportación
@@ -107,6 +126,9 @@ python wp_posts_export.py --site https://en.blog.wordpress.com --output export
 
 El script detecta que ye WordPress.com, consulta la API pública, recorre toles
 páxines y xenera un PDF y un DOCX por entrada.
+
+> Na versión Windows, troca `python wp_posts_export.py` por
+> `.\WpPostsExport.exe`. El restu d'opciones ye idénticu.
 
 ### 3.2. Blog autoalloxáu
 
@@ -270,6 +292,13 @@ python wp_posts_export.py -s https://mi-blog.com \
 
 Si una fonte nun existe, el script avisa y sigui cola fonte por defeutu.
 
+En Windows, les fontes del sistema tán en `C:\Windows\Fonts`. Por exemplu:
+
+```powershell
+.\WpPostsExport.exe -s https://mi-blog.com `
+    --font-cyrillic "C:\Windows\Fonts\segoeui.ttf"
+```
+
 ---
 
 ## 8. Automatizar esportaciones
@@ -284,8 +313,16 @@ Exemplo: cada llunes a les 03:00, guardar en `~/backups/blog`.
 
 ### Windows col Programador de xeres
 
+Cola versión Python:
+
 - Programa: `C:\ruta\wp-posts-export\.venv\Scripts\python.exe`
 - Argumentos: `wp_posts_export.py -s https://mi-blog.com -o C:\backups\blog`
+- Entamar en: `C:\ruta\wp-posts-export`
+
+Cola versión Windows autocontenida:
+
+- Programa: `C:\ruta\wp-posts-export\WpPostsExport.exe`
+- Argumentos: `--site https://mi-blog.com --output C:\backups\blog`
 - Entamar en: `C:\ruta\wp-posts-export`
 
 ### Con Docker (opcional)
@@ -340,6 +377,9 @@ Puntos clave:
   resuélveles a nomes con peticiones adicionales y caché.
 - **Imáxenes**: descárguense una vez y reutilícense ente PDF y DOCX de la
   mesma entrada.
+- **Motores**: la versión Python xenera PDF con ReportLab y DOCX con
+  python-docx. La versión Windows/.NET usa QuestPDF y Open XML SDK, pero sigue
+  el mesmu fluxu y produz documentos equivalentes.
 
 ---
 
@@ -356,6 +396,9 @@ Puntos clave:
 | DOCX nun abre | Xeneración interrumpida | Borra'l ficheru y vuelve executar |
 | Faltan entraes | Filtros activos o llímite | Revisa `--after`, `--before`, `--limit` y `--status` |
 | `Falten dependencies` | Entornu virtual non activáu | Activa `.venv` y executa `pip install -r requirements.txt` |
+| Windows: «nun se reconoz WpPostsExport.exe» | Nun tas na carpeta o falta `.\` | Usa `.\WpPostsExport.exe` o la ruta completa |
+| Windows: SmartScreen bloquia'l `.exe` | Executable nuevu ensin roblu | Verifica l'orixe y escueye «Executar de toles formes» |
+| Windows: el `.exe` nun arranca | Movióse solo l'executable | Caltenlu xunto a les DLL y la carpeta `LatoFont` |
 
 Conseyu: executa siempre una prueba pequeña con `--limit 2 -v` enantes d'una
 esportación grande.
@@ -381,7 +424,11 @@ esportación grande.
 ### Pruebes automátiques
 
 ```bash
+# Versión Python
 python -m unittest discover -s tests -v
+
+# Versión .NET
+dotnet test dotnet/WpPostsExport.Tests/WpPostsExport.Tests.csproj -c Release
 ```
 
 Cubren:
@@ -454,6 +501,10 @@ bidireccional y automática:
 Sí. La API pública permite lleer les entraes publicaes de blogs gratuítos y de
 pagu.
 
+**¿Necesito Python?**
+Non si uses la versión Windows: el ZIP `win-x64` ye autoconteníu. Python solo
+ye necesario pa la versión multiplataforma o pa executar les sos pruebes.
+
 **¿Y con un dominiu propiu en WordPress.com?**
 Sí. El script detecta'l dominiu y usa la API de WordPress.com.
 
@@ -475,5 +526,5 @@ Los `iframe` desaníciense por seguridá. Les imáxenes sí s'inclúin.
 Sí, la llicencia MIT permitir. Respeta los derechos del conteníu del blog.
 
 **¿Ónde tán les releases?**
-En <https://github.com/BENDER35/wp-posts-export/releases>, col ZIP del códigu
-y la documentación.
+En <https://github.com/BENDER35/wp-posts-export/releases>, col ZIP del códigu,
+la documentación y el ZIP autoconteníu `win-x64` pa Windows.

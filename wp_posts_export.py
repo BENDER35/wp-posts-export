@@ -41,11 +41,11 @@ except ImportError as exc:  # pragma: no cover
     raise SystemExit(2)
 
 LOG = logging.getLogger("wp_posts_export")
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DEFAULT_PER_PAGE = 100
 DEFAULT_TIMEOUT = 30
 DEFAULT_DELAY = 0.2
-USER_AGENT = "wp-posts-export/1.0 (+https://github.com/BENDER35/wp-posts-export)"
+USER_AGENT = "wp-posts-export/1.1 (+https://github.com/BENDER35/wp-posts-export)"
 
 
 # --------------------------------------------------------------------------- #

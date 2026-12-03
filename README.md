@@ -10,13 +10,20 @@ Funciona con **WordPress.com (plan gratuito o de pago)**, con dominios propios
 alojados en WordPress.com y con **instalaciones autoalojadas** (WordPress.org).
 No necesita plugins ni acceso al servidor: usa la API REST pública del blog.
 
+Hay dos versiones con las mismas opciones:
+
+- **Windows (.NET 10)**: ejecutable autocontenido, sin instalar Python.
+- **Python 3.10+**: multiplataforma (Linux, macOS y Windows).
+
 > Guía paso a paso: **[docs/GUIA_DIDACTICA.es.md](docs/GUIA_DIDACTICA.es.md)**
+> Guía de Windows: **[docs/WINDOWS.es.md](docs/WINDOWS.es.md)**
 
 ---
 
 ## Características
 
 - Detección automática del tipo de blog (WordPress.com o autoalojado).
+- Versión Windows autocontenida (.NET) y versión Python multiplataforma.
 - Paginación completa: descarga **todas** las entradas, no solo la primera página.
 - Filtros por fecha (`--after`, `--before`), estado y límite de entradas.
 - Limpieza de HTML: elimina scripts, iframes y estilos; conserva títulos,
@@ -49,6 +56,23 @@ python wp_posts_export.py --site https://wordpress.org/news --output export
 ```
 
 Los archivos aparecen en `export/`, un PDF y un DOCX por entrada.
+
+## Versión Windows (.NET)
+
+Si no quieres instalar Python, descarga
+`wp-posts-export-v1.1.0-win-x64.zip` desde la
+[página de releases](https://github.com/BENDER35/wp-posts-export/releases),
+descomprímelo y ejecuta:
+
+```powershell
+.\WpPostsExport.exe --site https://en.blog.wordpress.com --output export
+```
+
+Es un ejecutable **autocontenido para Windows de 64 bits**: no necesita .NET,
+Python ni programas adicionales. Acepta las mismas opciones que la versión
+Python (`--formats`, `--after`, `--limit`, `--token`, `--manifest`, etc.).
+
+La guía completa está en **[docs/WINDOWS.es.md](docs/WINDOWS.es.md)**.
 
 ## Ejemplos de uso
 
@@ -102,7 +126,16 @@ Opciones principales (`--help` para todas):
 3. **Normaliza** cada entrada: título, fecha, autor, categorías, etiquetas,
    extracto y contenido HTML.
 4. **Limpia** el HTML y descarga las imágenes.
-5. **Genera** PDF con ReportLab y DOCX con python-docx.
+5. **Genera** PDF y DOCX. La versión Python usa ReportLab y python-docx; la
+   versión Windows usa QuestPDF y Open XML SDK.
+
+## Estructura del proyecto
+
+- `wp_posts_export.py` y `requirements.txt`: versión Python.
+- `dotnet/WpPostsExport`: versión Windows/.NET.
+- `dotnet/WpPostsExport.Tests`: pruebas xUnit de la versión .NET.
+- `docs/`: guías didácticas y de Windows en español, inglés y asturiano.
+- `.github/workflows/` y `.gitlab-ci.yml`: pruebas, releases y espejo.
 
 ## Límites y notas
 
@@ -118,11 +151,15 @@ Opciones principales (`--help` para todas):
 ## Pruebas
 
 ```bash
+# Versión Python
 python -m unittest discover -s tests -v
+
+# Versión .NET
+dotnet test dotnet/WpPostsExport.Tests/WpPostsExport.Tests.csproj -c Release
 ```
 
 Las pruebas cubren paginación, limpieza de HTML, listas y generación real de
-PDF/DOCX. También se han validado exportaciones reales contra
+PDF/DOCX en ambas versiones. También se han validado exportaciones reales contra
 `en.blog.wordpress.com` y `wordpress.org/news`.
 
 ## Espejo y sincronización
