@@ -1,0 +1,55 @@
+name: Mirror to GitLab
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Cada 6 horas: recoge cambios hechos directamente en GitLab.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-gitlab
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge GitLab changes and push both remotes
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GITLAB_TOKEN:-}" ]; then
+            echo "::error::Falta el secreto GITLAB_TOKEN"
+            exit 1
+          fi
+          git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/BENDER_5000/wp-posts-export.git"
+          git fetch origin --tags
+          git fetch gitlab main --tags
+
+          if git rev-parse --verify -q gitlab/main >/dev/null; then
+            if ! git merge-base --is-ancestor gitlab/main HEAD; then
+              echo "GitLab va por delante; fusionando…"
+              git merge --no-edit -m "chore: sync from GitLab [skip ci]" gitlab/main
+            fi
+          fi
+
+          # Publica el estado fusionado en ambos lados.
+          git push origin HEAD:main
+          git push gitlab HEAD:main
+          git push origin --tags || true
+          git push gitlab --tags || true

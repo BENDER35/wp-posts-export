@@ -1,0 +1,47 @@
+stages:
+  - test
+  - mirror
+
+variables:
+  GIT_DEPTH: "0"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+test:
+  stage: test
+  image: python:3.12-slim
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"'
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - python -m unittest discover -s tests -v
+    - python wp_posts_export.py --version
+
+mirror:
+  stage: mirror
+  image: alpine/git:latest
+  needs: ["test"]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+  script:
+    - |
+      set -eu
+      if [ -z "${GITHUB_TOKEN:-}" ]; then
+        echo "Falta la variable GITHUB_TOKEN"
+        exit 1
+      fi
+      git config user.name "gitlab-ci[bot]"
+      git config user.email "gitlab-ci@gitlab.com"
+      git checkout -B main
+      git remote add github "https://x-access-token:${GITHUB_TOKEN}@github.com/BENDER35/wp-posts-export.git"
+      git fetch github main --tags
+      if git rev-parse --verify -q github/main >/dev/null; then
+        if ! git merge-base --is-ancestor github/main HEAD; then
+          echo "GitHub va por delante; fusionando…"
+          git merge --no-edit -m "chore: sync from GitHub [skip ci]" github/main
+        fi
+      fi
+      git push github HEAD:main
+      git push github --tags || true

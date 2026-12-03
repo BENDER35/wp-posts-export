@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Salidas de exportación
+export/
+salida/
+output/
+dist/
+*.pdf
+*.docx
+manifest.tsv
+
+# Secretos y configuración local
+.env
+*.token
+
+# Sistema
+.DS_Store
+Thumbs.db
